@@ -6,8 +6,9 @@
 \usepackage{csquotes}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{graphicx}
+\usepackage{array}
 \usepackage{booktabs}
-\usepackage[hidelinks]{hyperref}
+\usepackage[hidelinks,plainpages=false,pdfpagelabels]{hyperref}
 
 \usepackage[
   backend=biber,
@@ -23,6 +24,7 @@
 % ------------------------------------------------------------------------------
 % Caratula institucional
 % ------------------------------------------------------------------------------
+\hypersetup{pageanchor=false}
 \begin{titlepage}
   \centering
   \vspace*{0.8cm}
@@ -55,10 +57,8 @@
     \textbf{Patr\'on arquitect\'onico:} & API Gateway \\
     \textbf{Fecha:}                     & 28 de noviembre de 2026 \\
   \end{tabular}
-
-  \vfill
-  {\small Documento en preparaci\'on: contenido anal\'itico pendiente de redacci\'on propia del estudiante.\par}
 \end{titlepage}
+\hypersetup{pageanchor=true}
 
 % ------------------------------------------------------------------------------
 % Analisis del caso Datalex (extension objetivo: UNA SOLA pagina)
@@ -92,28 +92,28 @@ Las Figuras~\ref{fig:evidencia_01} a~\ref{fig:evidencia_04} recogen las capturas
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.92\linewidth]{evidencia_01_intro_considerations.jpg}
-  \caption{Evidencia de lectura y subrayado personal del apartado introductorio de la fuente oficial: renovaci\'on contractual, restricci\'on de migraci\'on invisible, plazo de dos semanas y ahorro reportado de casi el 98 \%. Fuente: Prenty, Morrow y Galan~\cite{prenty2020datalex}.}
+  \includegraphics[width=0.80\linewidth]{evidencia_01_intro_considerations.jpg}
+  \caption{Evidencia de lectura y subrayado personal del apartado introductorio de la fuente oficial: renovaci\'on contractual, restricci\'on de migraci\'on invisible, plazo de dos semanas y ahorro reportado de casi el 98\%. Fuente: Prenty, Morrow y Galan~\cite{prenty2020datalex}.}
   \label{fig:evidencia_01}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.92\linewidth]{evidencia_02_fase1_lambda_cname.jpg}
+  \includegraphics[width=0.80\linewidth]{evidencia_02_fase1_lambda_cname.jpg}
   \caption{Evidencia de lectura y subrayado personal de la primera fase (\textit{Facilitating the invisible swap}): uso de \texttt{apiKeySource: AUTHORIZER}, autorizador personalizado en AWS Lambda (\texttt{usageIdentifierKey}), Figura~1 original y cambio DNS mediante registro CNAME. Fuente: Prenty, Morrow y Galan~\cite{prenty2020datalex}.}
   \label{fig:evidencia_02}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.92\linewidth]{evidencia_03_fase2_cloudformation.jpg}
+  \includegraphics[width=0.80\linewidth]{evidencia_03_fase2_cloudformation.jpg}
   \caption{Evidencia de lectura y subrayado personal de la segunda fase (\textit{Thinking long term}): transici\'on hacia la cabecera nativa \texttt{x-api-key}, clonaci\'on paralela mediante AWS CloudFormation y eliminaci\'on del \textit{stack} original. Fuente: Prenty, Morrow y Galan~\cite{prenty2020datalex}.}
   \label{fig:evidencia_03}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.92\linewidth]{evidencia_04_resultados_costos_voz.jpg}
+  \includegraphics[width=0.80\linewidth]{evidencia_04_resultados_costos_voz.jpg}
   \caption{Evidencia de lectura y subrayado personal de los resultados de negocio (\textit{Cost savings} y \textit{Payment model}) y testimonio de Daniel Morrow (\textit{Voice of the customer}), donde se precisa el alcance del ahorro sobre las API REST y la continuidad del corte. Fuente: Prenty, Morrow y Galan~\cite{prenty2020datalex}.}
   \label{fig:evidencia_04}
 \end{figure}
@@ -127,38 +127,45 @@ Esta integraci\'on permite reconocer las responsabilidades de intermediaci\'on, 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.92\linewidth]{evidencia_05_rapidapi_configuracion.png}
+  \includegraphics[width=0.78\linewidth]{evidencia_05_rapidapi_configuracion.png}
   \caption{Inspecci\'on del c\'odigo fuente en \texttt{JSearchRapidApiService}: configuraci\'on de \texttt{baseUrl} (\texttt{jsearch.p.rapidapi.com}), \texttt{rapidApiHost}, inyecci\'on de \texttt{rapidApiKey}, instancias \texttt{ObjectMapper} y \texttt{HttpClient}, y validaci\'on previa de la clave API sin exponer credenciales. Fuente: captura obtenida por el estudiante en el repositorio de Bolsa de Empleos UTEQ; mecanismo documentado en RapidAPI~\cite{rapidapi2025security}.}
   \label{fig:evidencia_05}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.92\linewidth]{evidencia_06_rapidapi_consumo.png}
+  \includegraphics[width=0.78\linewidth]{evidencia_06_rapidapi_consumo.png}
   \caption{Construcci\'on y env\'io de la solicitud HTTP \texttt{GET} en \texttt{JSearchRapidApiService}: inclusi\'on de las cabeceras \texttt{x-rapidapi-key} y \texttt{x-rapidapi-host}, env\'io mediante \texttt{HttpClient}, validaci\'on de c\'odigos de estado HTTP y procesamiento JSON de la respuesta. Fuente: captura obtenida por el estudiante en el repositorio de Bolsa de Empleos UTEQ; esquema de autorizaci\'on documentado en RapidAPI~\cite{rapidapi2025security}.}
   \label{fig:evidencia_06}
 \end{figure}
 
+\clearpage
+
 \subsection*{Declaraci\'on de uso de inteligencia artificial}
-Conforme a las normas de integridad acad\'emica del encuadre de la asignatura, la Tabla~\ref{tab:declaracion_ia} estructura el registro del apoyo recibido mediante herramientas de inteligencia artificial, pendiente de revisi\'on y confirmaci\'on final del estudiante.
+Conforme a las normas de integridad acad\'emica establecidas en el encuadre de la asignatura, la Tabla~\ref{tab:declaracion_ia} detalla la asistencia recibida mediante herramientas de inteligencia artificial durante la elaboraci\'on del documento.
 
 \begin{table}[htbp]
   \centering
-  \small
-  \caption{Registro preliminar de apoyo con herramientas de inteligencia artificial (pendiente de confirmaci\'on final del estudiante).}
+  \footnotesize
+  \caption{Registro de apoyo con herramientas de inteligencia artificial.}
   \label{tab:declaracion_ia}
-  \begin{tabular}{@{}p{2.0cm}p{2.3cm}p{2.8cm}p{3.8cm}p{3.1cm}@{}}
+  \begin{tabular}{@{}
+    >{\raggedright\arraybackslash}p{2.1cm}
+    >{\raggedright\arraybackslash}p{1.5cm}
+    >{\raggedright\arraybackslash}p{2.7cm}
+    >{\raggedright\arraybackslash}p{4.3cm}
+    >{\raggedright\arraybackslash}p{3.0cm}@{}}
     \toprule
-    \textbf{Herramienta} & \textbf{Versi\'on / modelo} & \textbf{Finalidad del uso} & \textbf{Actividades de apoyo realizadas} & \textbf{M\'etodo de verificaci\'on} \\
+    \textbf{Herramienta} & \textbf{Modelo} & \textbf{Finalidad del uso} & \textbf{Actividades de apoyo realizadas} & \textbf{Verificaci\'on} \\
     \midrule
-    ChatGPT & [Confirmar versi\'on real] & Apoyo en investigaci\'on inicial y orientaci\'on metodol\'ogica. & [Confirmar actividades espec\'ificas realizadas con ChatGPT.] & [Confirmar c\'omo se contrast\'o cada resultado.] \\
+    Antigravity & Gemini 4 & Revisi\'on ling\"u\'istica, formato \LaTeX{} y apoyo t\'ecnico documental. & Correcci\'on ortogr\'afica, gramatical y de signos de puntuaci\'on; correcci\'on de sintaxis y estructura \LaTeX{}; ajustes de formato acad\'emico; organizaci\'on de figuras y referencias cruzadas; asistencia en la revisi\'on t\'ecnica del proyecto y organizaci\'on documental. & Revisi\'on personal del contenido, consulta directa de las fuentes e inspecci\'on personal del c\'odigo fuente correspondiente a las evidencias. \\
     \addlinespace
-    Antigravity & [Confirmar versi\'on / modelo real] & Apoyo en organizaci\'on documental, b\'usqueda bibliogr\'afica y estructura \LaTeX. & Preparaci\'on de estructura del repositorio, gu\'ia t\'ecnica, plantilla \LaTeX{} y contraste inicial de fuentes y DOI. & Lectura directa de la fuente AWS, apertura y revisi\'on de PDFs y DOI oficiales, subrayado personal y ajuste manual de \texttt{referencias.bib}. \\
+    ChatGPT & GPT-6.2 & Orientaci\'on acad\'emica y revisi\'on estil\'istica. & Orientaci\'on acad\'emica, revisi\'on conceptual, correcci\'on de redacci\'on, coherencia y precisi\'on de la terminolog\'ia t\'ecnica. & Revisi\'on personal del contenido y contraste directo con las fuentes consultadas. \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\noindent\textbf{Responsabilidad del estudiante:} \textit{[Pendiente de confirmaci\'on final: declarar expresamente que el an\'alisis t\'ecnico, las decisiones de dise\~no aplicadas al PFC, el ejemplo de primera mano y la verificaci\'on de las fuentes y citas son de autor\'ia y responsabilidad exclusiva de Luis Alberto Paca Pilataza.]}
+\noindent\textbf{Responsabilidad de autor\'ia:} Las herramientas de inteligencia artificial se emplearon como apoyo en revisi\'on ling\"u\'istica, orientaci\'on metodol\'ogica, revisi\'on t\'ecnica, formato \LaTeX{} y organizaci\'on documental. El razonamiento anal\'itico, las decisiones arquitect\'onicas propuestas para el Proyecto Fin de Curso, la obtenci\'on de las evidencias reales y la revisi\'on y validaci\'on del contenido entregado corresponden al estudiante Luis Alberto Paca Pilataza, quien asume plena responsabilidad acad\'emica sobre este documento.
 
 \clearpage
 
