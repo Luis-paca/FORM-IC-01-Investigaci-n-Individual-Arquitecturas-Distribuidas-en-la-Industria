@@ -94,7 +94,7 @@ FORM-IC-01-Investigaci-n-Individual-Arquitecturas-Distribuidas-en-la-Industria/
 - **Compilador principal:** `pdflatex`.
 - **Procesador bibliográfico:** `biber` (verificado con Biber 2.21, backend de `biblatex` con estilo `ieee`).
 - **Archivos principales:** `docs/main.tex` (con `docs/referencias.bib`) y `docs/entrega_SGA.tex`.
-- **Paquetes LaTeX requeridos:** `inputenc`, `fontenc`, `babel` (`spanish`, `es-tabla`), `csquotes`, `geometry`, `graphicx`, `array`, `booktabs`, `hyperref`, `biblatex` y `biblatex-ieee`.
+- **Paquetes LaTeX requeridos:** `inputenc`, `fontenc`, `babel` (`spanish`), `csquotes`, `geometry`, `graphicx`, `hyperref`, `biblatex`, `biblatex-ieee` (para `docs/main.tex`) y `booktabs` (para `docs/entrega_SGA.tex`).
 
 ### Instrucciones de compilación (desde la carpeta `docs/`)
 
